@@ -7,8 +7,14 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 // Mengimpor GridLayout untuk menyusun tiga kartu dalam satu baris.
 import java.awt.GridLayout;
+// Mengimpor WindowAdapter untuk menangani penutupan jendela.
+import java.awt.event.WindowAdapter;
+// Mengimpor WindowEvent untuk menerima informasi kejadian penutupan jendela.
+import java.awt.event.WindowEvent;
 // Mengimpor JFrame sebagai dasar class jendela aplikasi.
 import javax.swing.JFrame;
+// Mengimpor JOptionPane untuk menampilkan dialog konfirmasi keluar.
+import javax.swing.JOptionPane;
 // Mengimpor JPanel untuk membuat panel tengah galeri.
 import javax.swing.JPanel;
 // Mengimpor UIManager untuk mengatur Look and Feel sistem operasi.
@@ -29,6 +35,8 @@ public class GaleriHewan extends JFrame {
         setLocationRelativeTo(null);
         // Menetapkan BorderLayout sebagai layout utama jendela.
         setLayout(new BorderLayout(10, 10));
+        // Memasang menu galeri sebagai menu bar pada JFrame.
+        setJMenuBar(new MenuGaleri(this));
         // Membuat panel tengah dengan satu baris dan tiga kolom kartu hewan.
         JPanel panelTengah = new JPanel(new GridLayout(1, 3, 10, 10));
         // Menetapkan warna putih sebagai latar belakang panel tengah.
@@ -43,10 +51,34 @@ public class GaleriHewan extends JFrame {
         panelTengah.add(new KartuHewan("Hamster", "hamster.jpg", "Ciittt Cittt"));
         // Menempatkan panel tengah pada area tengah JFrame.
         add(panelTengah, BorderLayout.CENTER);
+        // Menambahkan listener untuk menggunakan konfirmasi yang sama saat tombol X ditekan.
+        addWindowListener(new WindowAdapter() {
+            // Menangani kejadian ketika pengguna mencoba menutup jendela.
+            @Override
+            public void windowClosing(WindowEvent event) {
+                // Memanggil konfirmasi keluar sebelum jendela ditutup.
+                konfirmasiKeluar();
+            }
+        });
         // Membiarkan jendela tetap terbuka ketika tombol tutup ditekan pada tahap ini.
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         // Menampilkan jendela utama kepada pengguna.
         setVisible(true);
+    }
+
+    // Menampilkan konfirmasi sebelum aplikasi ditutup oleh pengguna.
+    public void konfirmasiKeluar() {
+        // Menampilkan dialog dengan pilihan Ya dan Tidak kepada pengguna.
+        int pilihan = JOptionPane.showConfirmDialog(
+                this,
+                "Kamu yakin gamau sapa mereka :(",
+                "Konfirmasi Keluar",
+                JOptionPane.YES_NO_OPTION);
+        // Memeriksa apakah pengguna memilih tombol Ya.
+        if (pilihan == JOptionPane.YES_OPTION) {
+            // Menutup seluruh aplikasi setelah pengguna mengonfirmasi.
+            System.exit(0);
+        }
     }
 
     // Mengatur Look and Feel agar tampilan aplikasi mengikuti sistem operasi.
