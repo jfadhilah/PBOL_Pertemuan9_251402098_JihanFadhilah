@@ -3,6 +3,8 @@ package org.example;
 
 // Mengimpor BorderLayout untuk menyusun komponen kartu secara rapi.
 import java.awt.BorderLayout;
+// Mengimpor Component untuk membaca komponen sumber kejadian mouse.
+import java.awt.Component;
 // Mengimpor Dimension untuk menentukan ukuran area gambar.
 import java.awt.Dimension;
 // Mengimpor Color untuk mengatur warna latar belakang dan batas kartu.
@@ -11,6 +13,8 @@ import java.awt.Color;
 import java.awt.Cursor;
 // Mengimpor Graphics2D untuk menggambar gambar pada kanvas dengan ukuran tertentu.
 import java.awt.Graphics2D;
+// Mengimpor Point untuk memeriksa posisi pointer dalam koordinat kartu.
+import java.awt.Point;
 // Mengimpor BufferedImage untuk membuat kanvas gambar berukuran 190 x 190 piksel.
 import java.awt.image.BufferedImage;
 // Mengimpor URL untuk menemukan gambar melalui classpath resources.
@@ -31,6 +35,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 // Mengimpor JOptionPane untuk menampilkan dialog sapaan hewan.
 import javax.swing.JOptionPane;
+// Mengimpor SwingUtilities untuk mengubah koordinat pointer ke koordinat kartu.
+import javax.swing.SwingUtilities;
 // Mengimpor Border untuk menyimpan tampilan border awal kartu.
 import javax.swing.border.Border;
 // Mengimpor EmptyBorder untuk memberikan padding pada isi kartu.
@@ -157,12 +163,22 @@ public class KartuHewan extends JPanel {
             // Menangani saat mouse meninggalkan area kartu atau komponennya.
             @Override
             public void mouseExited(MouseEvent event) {
-                // Mengembalikan border kartu ke tampilan awal.
-                setBorder(borderAwal);
-                // Mengembalikan warna tulisan suara ke warna awal.
-                labelSuaraHewan.setForeground(warnaSuaraAwal);
-                // Mengembalikan tulisan suara tanpa tanda seru tambahan.
-                labelSuaraHewan.setText(suaraHewan);
+                // Mengambil komponen yang menjadi sumber kejadian mouse.
+                Component sumberKejadian = (Component) event.getSource();
+                // Mengubah posisi pointer dari koordinat sumber ke koordinat kartu.
+                Point posisiDalamKartu = SwingUtilities.convertPoint(
+                        sumberKejadian,
+                        event.getPoint(),
+                        KartuHewan.this);
+                // Memeriksa apakah pointer benar-benar sudah berada di luar area kartu.
+                if (!KartuHewan.this.contains(posisiDalamKartu)) {
+                    // Mengembalikan border kartu ke tampilan awal setelah pointer keluar kartu.
+                    setBorder(borderAwal);
+                    // Mengembalikan warna tulisan suara ke warna awal setelah pointer keluar kartu.
+                    labelSuaraHewan.setForeground(warnaSuaraAwal);
+                    // Mengembalikan tulisan suara tanpa tanda seru setelah pointer keluar kartu.
+                    labelSuaraHewan.setText(suaraHewan);
+                }
             }
 
             // Menangani saat kartu atau salah satu komponennya diklik.
