@@ -7,12 +7,18 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 // Mengimpor Color untuk mengatur warna latar belakang dan batas kartu.
 import java.awt.Color;
+// Mengimpor Cursor untuk mengubah kursor menjadi bentuk tangan.
+import java.awt.Cursor;
 // Mengimpor Graphics2D untuk menggambar gambar pada kanvas dengan ukuran tertentu.
 import java.awt.Graphics2D;
 // Mengimpor BufferedImage untuk membuat kanvas gambar berukuran 190 x 190 piksel.
 import java.awt.image.BufferedImage;
 // Mengimpor URL untuk menemukan gambar melalui classpath resources.
 import java.net.URL;
+// Mengimpor MouseAdapter untuk menangani interaksi mouse pada kartu.
+import java.awt.event.MouseAdapter;
+// Mengimpor MouseEvent untuk menerima informasi kejadian mouse.
+import java.awt.event.MouseEvent;
 // Mengimpor ImageIO untuk membaca gambar dari classpath resources.
 import javax.imageio.ImageIO;
 // Mengimpor BorderFactory untuk membuat batas dan padding kartu.
@@ -23,6 +29,10 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 // Mengimpor JPanel sebagai dasar komponen kartu hewan.
 import javax.swing.JPanel;
+// Mengimpor JOptionPane untuk menampilkan dialog sapaan hewan.
+import javax.swing.JOptionPane;
+// Mengimpor Border untuk menyimpan tampilan border awal kartu.
+import javax.swing.border.Border;
 // Mengimpor EmptyBorder untuk memberikan padding pada isi kartu.
 import javax.swing.border.EmptyBorder;
 
@@ -110,5 +120,76 @@ public class KartuHewan extends JPanel {
         labelSuaraHewan.setFont(labelSuaraHewan.getFont().deriveFont(java.awt.Font.BOLD));
         // Menambahkan label suara hewan ke bagian bawah kartu.
         add(labelSuaraHewan, BorderLayout.SOUTH);
+        // Menyimpan border awal kartu agar dapat dikembalikan setelah mouse keluar.
+        Border borderAwal = getBorder();
+        // Menyimpan warna awal teks suara agar dapat dikembalikan setelah mouse keluar.
+        Color warnaSuaraAwal = labelSuaraHewan.getForeground();
+        // Menentukan sapaan unik berdasarkan nama hewan pada kartu.
+        String sapaan;
+        // Memilih sapaan khusus untuk Anjing.
+        if (namaHewan.equals("Anjing")) {
+            // Menetapkan sapaan unik untuk Anjing.
+            sapaan = "Guk guk! Senang bertemu denganmu!";
+        // Memilih sapaan khusus untuk Kucing jika nama hewan bukan Anjing.
+        } else if (namaHewan.equals("Kucing")) {
+            // Menetapkan sapaan unik untuk Kucing.
+            sapaan = "Meow! Apa kabar?";
+        // Menggunakan sapaan Hamster untuk nama hewan lainnya.
+        } else {
+            // Menetapkan sapaan unik untuk Hamster.
+            sapaan = "Cit cit! Halo teman!";
+        }
+        // Membuat listener untuk mengatur efek hover dan klik pada kartu.
+        MouseAdapter interaksiMouse = new MouseAdapter() {
+            // Menangani saat mouse memasuki area kartu atau komponennya.
+            @Override
+            public void mouseEntered(MouseEvent event) {
+                // Mengubah border kartu menjadi biru sambil mempertahankan padding saat diarahkan mouse.
+                setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(Color.BLUE, 2),
+                        new EmptyBorder(8, 8, 8, 8)));
+                // Mengubah warna tulisan suara menjadi biru saat diarahkan mouse.
+                labelSuaraHewan.setForeground(Color.BLUE);
+                // Menambahkan tanda seru pada tulisan suara saat diarahkan mouse.
+                labelSuaraHewan.setText(suaraHewan + "!");
+            }
+
+            // Menangani saat mouse meninggalkan area kartu atau komponennya.
+            @Override
+            public void mouseExited(MouseEvent event) {
+                // Mengembalikan border kartu ke tampilan awal.
+                setBorder(borderAwal);
+                // Mengembalikan warna tulisan suara ke warna awal.
+                labelSuaraHewan.setForeground(warnaSuaraAwal);
+                // Mengembalikan tulisan suara tanpa tanda seru tambahan.
+                labelSuaraHewan.setText(suaraHewan);
+            }
+
+            // Menangani saat kartu atau salah satu komponennya diklik.
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                // Menampilkan dialog dengan judul dan sapaan sesuai jenis hewan.
+                JOptionPane.showMessageDialog(KartuHewan.this,
+                        sapaan,
+                        "Sapa " + namaHewan,
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        };
+        // Menambahkan listener pada panel kartu agar area kartu dapat berinteraksi.
+        addMouseListener(interaksiMouse);
+        // Menambahkan listener pada label nama agar klik dan hover pada nama tetap terdeteksi.
+        labelNamaHewan.addMouseListener(interaksiMouse);
+        // Menambahkan listener pada label gambar agar klik dan hover pada gambar terdeteksi.
+        labelGambar.addMouseListener(interaksiMouse);
+        // Menambahkan listener pada label suara agar klik dan hover pada suara terdeteksi.
+        labelSuaraHewan.addMouseListener(interaksiMouse);
+        // Mengubah cursor panel kartu menjadi bentuk tangan.
+        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // Mengubah cursor label nama menjadi bentuk tangan.
+        labelNamaHewan.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // Mengubah cursor label gambar menjadi bentuk tangan.
+        labelGambar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // Mengubah cursor label suara menjadi bentuk tangan.
+        labelSuaraHewan.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 }
