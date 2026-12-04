@@ -13,6 +13,8 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 // Mengimpor JFrame sebagai dasar class jendela aplikasi.
 import javax.swing.JFrame;
+// Mengimpor JButton untuk membuat tombol sapaan pada bagian bawah JFrame.
+import javax.swing.JButton;
 // Mengimpor JOptionPane untuk menampilkan dialog konfirmasi keluar.
 import javax.swing.JOptionPane;
 // Mengimpor JPanel untuk membuat panel tengah galeri.
@@ -51,6 +53,21 @@ public class GaleriHewan extends JFrame {
         panelTengah.add(new KartuHewan("Hamster", "hamster.jpg", "Ciittt Cittt"));
         // Menempatkan panel tengah pada area tengah JFrame.
         add(panelTengah, BorderLayout.CENTER);
+        // Membuat tombol untuk menyapa pengguna dan seluruh hewan.
+        JButton tombolSapa = new JButton("Sapa Mereka!");
+        // Mengatur teks tombol agar tampil dengan jenis huruf tebal.
+        tombolSapa.setFont(tombolSapa.getFont().deriveFont(java.awt.Font.BOLD));
+        // Menambahkan aksi untuk menampilkan dialog sapaan ketika tombol diklik.
+        tombolSapa.addActionListener(event ->
+                // Menampilkan dialog berjudul Sapaan Terkirim dengan empat baris pesan.
+                JOptionPane.showMessageDialog(this,
+                        "Halo Anjing! Guk guk!\n"
+                                + "Halo Kucing! Meow meow!\n"
+                                + "Halo Hamster! Cit cit!\n"
+                                + "Semoga hari kalian menyenangkan!",
+                        "Sapaan Terkirim", JOptionPane.INFORMATION_MESSAGE));
+        // Menempatkan tombol agar memenuhi area bagian bawah JFrame.
+        add(tombolSapa, BorderLayout.SOUTH);
         // Menambahkan listener untuk menggunakan konfirmasi yang sama saat tombol X ditekan.
         addWindowListener(new WindowAdapter() {
             // Menangani kejadian ketika pengguna mencoba menutup jendela.
