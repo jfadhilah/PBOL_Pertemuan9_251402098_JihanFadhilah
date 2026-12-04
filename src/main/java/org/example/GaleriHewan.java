@@ -85,14 +85,20 @@ public class GaleriHewan extends JFrame {
 
     // Menampilkan konfirmasi sebelum aplikasi ditutup oleh pengguna.
     public void konfirmasiKeluar() {
-        // Menampilkan dialog dengan pilihan Ya dan Tidak kepada pengguna.
-        int pilihan = JOptionPane.showConfirmDialog(
+        // Menyiapkan label tombol agar selalu menggunakan tulisan Ya dan Tidak.
+        Object[] pilihanTombol = {"Ya", "Tidak"};
+        // Menampilkan dialog konfirmasi dengan pilihan tombol kustom kepada pengguna.
+        int pilihan = JOptionPane.showOptionDialog(
                 this,
                 "Kamu yakin gamau sapa mereka :(",
                 "Konfirmasi Keluar",
-                JOptionPane.YES_NO_OPTION);
-        // Memeriksa apakah pengguna memilih tombol Ya.
-        if (pilihan == JOptionPane.YES_OPTION) {
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                pilihanTombol,
+                pilihanTombol[1]);
+        // Memeriksa apakah pengguna memilih tombol Ya dari pilihan kustom.
+        if (pilihan == 0) {
             // Menutup seluruh aplikasi setelah pengguna mengonfirmasi.
             System.exit(0);
         }
