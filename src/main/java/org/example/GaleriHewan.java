@@ -3,10 +3,18 @@ package org.example;
 
 // Mengimpor BorderLayout untuk mengatur layout utama JFrame.
 import java.awt.BorderLayout;
+// Mengimpor Color untuk menetapkan latar belakang putih panel galeri.
+import java.awt.Color;
+// Mengimpor GridLayout untuk menyusun tiga kartu dalam satu baris.
+import java.awt.GridLayout;
 // Mengimpor JFrame sebagai dasar class jendela aplikasi.
 import javax.swing.JFrame;
+// Mengimpor JPanel untuk membuat panel tengah galeri.
+import javax.swing.JPanel;
 // Mengimpor UIManager untuk mengatur Look and Feel sistem operasi.
 import javax.swing.UIManager;
+// Mengimpor EmptyBorder untuk memberikan padding pada panel galeri.
+import javax.swing.border.EmptyBorder;
 
 // Mendefinisikan class jendela utama aplikasi yang mewarisi JFrame.
 public class GaleriHewan extends JFrame {
@@ -21,6 +29,20 @@ public class GaleriHewan extends JFrame {
         setLocationRelativeTo(null);
         // Menetapkan BorderLayout sebagai layout utama jendela.
         setLayout(new BorderLayout(10, 10));
+        // Membuat panel tengah dengan satu baris dan tiga kolom kartu hewan.
+        JPanel panelTengah = new JPanel(new GridLayout(1, 3, 10, 10));
+        // Menetapkan warna putih sebagai latar belakang panel tengah.
+        panelTengah.setBackground(Color.WHITE);
+        // Memberikan padding pada sisi atas, kiri, bawah, dan kanan panel tengah.
+        panelTengah.setBorder(new EmptyBorder(15, 15, 15, 15));
+        // Membuat kartu Anjing menggunakan constructor KartuHewan.
+        panelTengah.add(new KartuHewan("Anjing", "dog.jpg", "Guk Guk"));
+        // Membuat kartu Kucing menggunakan constructor KartuHewan.
+        panelTengah.add(new KartuHewan("Kucing", "cat.jpg", "Meow Meow"));
+        // Membuat kartu Hamster menggunakan constructor KartuHewan.
+        panelTengah.add(new KartuHewan("Hamster", "hamster.jpg", "Ciittt Cittt"));
+        // Menempatkan panel tengah pada area tengah JFrame.
+        add(panelTengah, BorderLayout.CENTER);
         // Membiarkan jendela tetap terbuka ketika tombol tutup ditekan pada tahap ini.
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         // Menampilkan jendela utama kepada pengguna.
