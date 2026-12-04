@@ -5,6 +5,8 @@ package org.example;
 import java.awt.BorderLayout;
 // Mengimpor Color untuk menetapkan latar belakang putih panel galeri.
 import java.awt.Color;
+// Mengimpor Cursor untuk mengubah kursor tombol menjadi bentuk tangan.
+import java.awt.Cursor;
 // Mengimpor GridLayout untuk menyusun tiga kartu dalam satu baris.
 import java.awt.GridLayout;
 // Mengimpor WindowAdapter untuk menangani penutupan jendela.
@@ -57,14 +59,18 @@ public class GaleriHewan extends JFrame {
         JButton tombolSapa = new JButton("Sapa Mereka!");
         // Mengatur teks tombol agar tampil dengan jenis huruf tebal.
         tombolSapa.setFont(tombolSapa.getFont().deriveFont(java.awt.Font.BOLD));
+        // Menonaktifkan garis fokus bawaan agar tampilan awal tombol tetap bersih.
+        tombolSapa.setFocusPainted(false);
+        // Mengubah cursor tombol menjadi bentuk tangan saat diarahkan pointer.
+        tombolSapa.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         // Menambahkan aksi untuk menampilkan dialog sapaan ketika tombol diklik.
         tombolSapa.addActionListener(event ->
                 // Menampilkan dialog berjudul Sapaan Terkirim dengan empat baris pesan.
                 JOptionPane.showMessageDialog(this,
-                        "Halo Anjing! Guk guk!\n"
-                                + "Halo Kucing! Meow meow!\n"
-                                + "Halo Hamster! Cit cit!\n"
-                                + "Semoga hari kalian menyenangkan!",
+                        "Halo teman-teman kecil!\n"
+                                + "Anjing: Guk Guk!\n"
+                                + "Kucing: Meow Meow!\n"
+                                + "Hamster: Ciittt Cittt!",
                         "Sapaan Terkirim", JOptionPane.INFORMATION_MESSAGE));
         // Menempatkan tombol agar memenuhi area bagian bawah JFrame.
         add(tombolSapa, BorderLayout.SOUTH);

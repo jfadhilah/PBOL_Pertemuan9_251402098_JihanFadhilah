@@ -51,18 +51,14 @@ public class KartuHewan extends JPanel {
         super(new BorderLayout(5, 5));
         // Menetapkan warna putih sebagai latar belakang kartu.
         setBackground(Color.WHITE);
-        // Menetapkan batas abu-abu dan padding agar tampilan kartu lebih rapi.
-        setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.LIGHT_GRAY),
-                new EmptyBorder(8, 8, 8, 8)));
-        // Membuat label untuk menampilkan nama hewan pada bagian atas kartu.
-        JLabel labelNamaHewan = new JLabel(namaHewan, JLabel.CENTER);
-        // Menambahkan label nama hewan ke bagian atas kartu.
-        add(labelNamaHewan, BorderLayout.NORTH);
+        // Menetapkan padding tanpa garis agar kartu tidak memiliki border pada kondisi normal.
+        setBorder(new EmptyBorder(8, 8, 8, 8));
         // Membuat label kosong sebagai tempat menampilkan gambar hewan.
         JLabel labelGambar = new JLabel("", JLabel.CENTER);
         // Menetapkan ukuran area gambar agar setiap kartu memiliki ukuran konsisten.
         labelGambar.setPreferredSize(new Dimension(190, 190));
+        // Menempatkan gambar di tengah secara vertikal pada area CENTER kartu.
+        labelGambar.setVerticalAlignment(JLabel.CENTER);
         // Mencari file gambar hewan melalui classpath resources.
         URL lokasiGambar = KartuHewan.class.getResource("/" + namaFileGambar);
         // Memeriksa apakah file gambar berhasil ditemukan.
@@ -118,13 +114,13 @@ public class KartuHewan extends JPanel {
             // Mengaktifkan latar belakang label agar warna abu-abu terlihat.
             labelGambar.setOpaque(true);
         }
-        // Menambahkan label gambar ke bagian tengah kartu.
-        add(labelGambar, BorderLayout.CENTER);
-        // Membuat label untuk menampilkan suara hewan pada bagian bawah kartu.
+        // Membuat label untuk menampilkan suara hewan pada bagian SOUTH kartu.
         JLabel labelSuaraHewan = new JLabel(suaraHewan, JLabel.CENTER);
         // Menetapkan teks suara agar tampil dengan jenis huruf tebal.
         labelSuaraHewan.setFont(labelSuaraHewan.getFont().deriveFont(java.awt.Font.BOLD));
-        // Menambahkan label suara hewan ke bagian bawah kartu.
+        // Menambahkan gambar ke area CENTER agar posisinya mengikuti ruang kartu yang tersedia.
+        add(labelGambar, BorderLayout.CENTER);
+        // Menambahkan tulisan suara ke area SOUTH agar berada di bagian bawah kartu.
         add(labelSuaraHewan, BorderLayout.SOUTH);
         // Menyimpan border awal kartu agar dapat dikembalikan setelah mouse keluar.
         Border borderAwal = getBorder();
@@ -193,16 +189,12 @@ public class KartuHewan extends JPanel {
         };
         // Menambahkan listener pada panel kartu agar area kartu dapat berinteraksi.
         addMouseListener(interaksiMouse);
-        // Menambahkan listener pada label nama agar klik dan hover pada nama tetap terdeteksi.
-        labelNamaHewan.addMouseListener(interaksiMouse);
         // Menambahkan listener pada label gambar agar klik dan hover pada gambar terdeteksi.
         labelGambar.addMouseListener(interaksiMouse);
         // Menambahkan listener pada label suara agar klik dan hover pada suara terdeteksi.
         labelSuaraHewan.addMouseListener(interaksiMouse);
         // Mengubah cursor panel kartu menjadi bentuk tangan.
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        // Mengubah cursor label nama menjadi bentuk tangan.
-        labelNamaHewan.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         // Mengubah cursor label gambar menjadi bentuk tangan.
         labelGambar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         // Mengubah cursor label suara menjadi bentuk tangan.
